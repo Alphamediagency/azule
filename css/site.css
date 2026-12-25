@@ -894,3 +894,4 @@ body:has(.indice-zonas.visible) .flotante { transform: translateY(-4.5rem); }
 .indice-zonas a { color: var(--chocolate); }
 .indice-zonas a:hover { color: var(--agua); }
 .indice-zonas a.activo { background: rgba(255,255,255,.95); color: var(--agua); box-shadow: 0 4px 14px -6px rgba(15,51,53,.35); }
+@media (max-height: 820px) { .hero__bajar { display: none; } .hero-inicio .hero__contenido { padding-bottom: 3rem; } }

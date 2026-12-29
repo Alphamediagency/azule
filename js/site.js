@@ -410,3 +410,14 @@ document.querySelectorAll("form.formulario").forEach(form => {
 
 /* Pausar la lancha de la ruta si la persona prefiere menos movimiento */
 if (reducido) document.querySelectorAll(".ruta__linea").forEach(svg => svg.pauseAnimations && svg.pauseAnimations());
+
+/* ---------- Video de recorrido: carga al acercarse y solo corre en pantalla ---------- */
+document.querySelectorAll(".video-recorrido__video").forEach(v => {
+  if (!("IntersectionObserver" in window)) { v.src = v.dataset.src; return; }
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (!v.src) v.src = v.dataset.src;
+      if (!reducido) v.play().catch(() => {});
+    } else v.pause();
+  }, { rootMargin: "200px 0px" }).observe(v);
+});

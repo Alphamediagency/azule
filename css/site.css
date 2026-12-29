@@ -895,3 +895,45 @@ body:has(.indice-zonas.visible) .flotante { transform: translateY(-4.5rem); }
 .indice-zonas a:hover { color: var(--agua); }
 .indice-zonas a.activo { background: rgba(255,255,255,.95); color: var(--agua); box-shadow: 0 4px 14px -6px rgba(15,51,53,.35); }
 @media (max-height: 820px) { .hero__bajar { display: none; } .hero-inicio .hero__contenido { padding-bottom: 3rem; } }
+
+/* =========================================================
+   Cabaña 3D que se desarma con el scroll
+   ========================================================= */
+.cabana3d { position: relative; height: 360vh; background: linear-gradient(180deg, #CFE5E4 0%, #E6F1EF 40%, var(--blanco) 100%); }
+.cabana3d__pegado { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.cabana3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 1s var(--ease); }
+.cabana3d.listo canvas { opacity: 1; }
+.cabana3d.arrastrando canvas { cursor: grabbing; }
+.cabana3d__respaldo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.cabana3d.sin-3d .cabana3d__respaldo { display: block; }
+.cabana3d.sin-3d { height: auto; }
+.cabana3d.sin-3d .cabana3d__pasos, .cabana3d.sin-3d .cabana3d__indice, .cabana3d.sin-3d .cabana3d__progreso, .cabana3d.sin-3d .cabana3d__pista { display: none; }
+.cabana3d.sin-3d .cabana3d__titulo h1, .cabana3d.sin-3d .cabana3d__titulo .antetitulo, .cabana3d.sin-3d .cabana3d__titulo .lead { color: #fff; }
+.cabana3d__cargando { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; color: var(--agua); font-size: .92rem; display: flex; align-items: center; gap: .7rem; transition: opacity .5s; }
+.cabana3d__cargando::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(47,139,142,.25); border-top-color: var(--agua); animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.cabana3d.listo .cabana3d__cargando, .cabana3d.sin-3d .cabana3d__cargando { opacity: 0; pointer-events: none; }
+.cabana3d__capa { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: flex-end; padding-bottom: clamp(2.5rem, 7vh, 5rem); }
+.cabana3d__titulo { max-width: 34rem; transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.cabana3d__titulo h1 { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.8rem); }
+.cabana3d__titulo .lead { margin-top: .9rem; color: var(--chocolate); }
+.cabana3d__pista { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem; font-size: .88rem; color: var(--agua); }
+.cabana3d__pista::before { content: ""; width: 1px; height: 26px; background: linear-gradient(var(--agua), transparent); animation: bajar 2.4s var(--ease) infinite; transform-origin: top; }
+.cabana3d.empezo .cabana3d__titulo { opacity: 0; transform: translateY(-14px); }
+.cabana3d__pasos { position: absolute; left: var(--margen); bottom: clamp(2.5rem, 7vh, 5rem); max-width: 26rem; }
+.cabana3d__paso { position: absolute; left: 0; bottom: 0; width: min(26rem, 80vw); opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.cabana3d__paso.activo { opacity: 1; transform: none; }
+.cabana3d__paso h2 { font-size: clamp(1.7rem, 1.35rem + 1.2vw, 2.5rem); }
+.cabana3d__paso p { margin-top: .6rem; color: var(--chocolate); }
+.cabana3d__progreso { position: absolute; right: clamp(1rem, 3vw, 2.5rem); top: 50%; height: 34vh; width: 1px; transform: translateY(-50%); background: rgba(47,139,142,.22); }
+.cabana3d__progreso i { position: absolute; inset: 0; background: var(--agua); transform: scaleY(0); transform-origin: top; }
+.cabana3d__indice { position: absolute; right: clamp(1rem, 3vw, 2.5rem); top: 50%; height: 34vh; transform: translate(50%, -50%); list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.cabana3d__indice button { position: relative; width: 13px; height: 13px; padding: 0; border-radius: 50%; border: 1.5px solid var(--agua); background: var(--blanco); cursor: pointer; }
+.cabana3d__indice button span { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .82rem; color: var(--agua-profunda); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.cabana3d__indice button:hover span, .cabana3d__indice button:focus-visible span { opacity: 1; }
+@media (max-width: 760px) {
+  .cabana3d { height: 320vh; }
+  .cabana3d__capa { padding-bottom: 2rem; }
+  .cabana3d__pasos { bottom: 2rem; }
+  .cabana3d__indice, .cabana3d__progreso { display: none; }
+}

@@ -895,9 +895,3 @@ body:has(.indice-zonas.visible) .flotante { transform: translateY(-4.5rem); }
 .indice-zonas a:hover { color: var(--agua); }
 .indice-zonas a.activo { background: rgba(255,255,255,.95); color: var(--agua); box-shadow: 0 4px 14px -6px rgba(15,51,53,.35); }
 @media (max-height: 820px) { .hero__bajar { display: none; } .hero-inicio .hero__contenido { padding-bottom: 3rem; } }
-
-/* Video de recorrido (sin texto, sin sonido) */
-.video-recorrido { position: relative; height: min(86svh, 820px); overflow: hidden; background: var(--agua-profunda) url("../assets/video/azule-recorrido-poster.jpg") center / cover; }
-.video-recorrido__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.video-recorrido .ola { z-index: 2; }
-@media (max-width: 700px) { .video-recorrido { height: 62svh; } }
